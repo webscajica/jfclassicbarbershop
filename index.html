@@ -73,9 +73,9 @@ html{scroll-behavior:smooth}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .bb{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 8px;text-align:center;color:var(--ink);font:700 15px "Montserrat",system-ui,sans-serif;cursor:pointer}
 .bb:hover{border-color:var(--acc)}.bb:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.bb svg{width:72px;height:72px;display:block;margin:0 auto 10px}.bb span{display:block;color:var(--acc);font-size:13px;margin-top:6px}
-.bbs .op{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px}.bbs svg{width:30px;height:30px;flex:none;border-radius:50%}.bbs [aria-pressed=true] svg{box-shadow:0 0 0 2px var(--ai)}
-@media(min-width:820px){.team{gap:16px}.bb{padding:26px 16px;font-size:17px}.bb svg{width:96px;height:96px}}
+.bb img{width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);display:block;margin:0 auto 10px}.bb span{display:block;color:var(--acc);font-size:13px;margin-top:6px}
+.bbs .op{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px}.bbs img{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover}.bbs [aria-pressed=true] img{box-shadow:0 0 0 2px var(--ai)}
+@media(min-width:820px){.team{gap:16px}.bb{padding:26px 16px;font-size:17px}.bb img{width:150px;height:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="in">
@@ -111,12 +111,9 @@ html{scroll-behavior:smooth}
 <a class="fab" href="https://wa.me/573008612063?text=Hola%20JF%20Classic%20Barber%20Shop%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>Escríbenos</a>
 <script>
 (function(){
-// Barberos: n = nombre, tel = su WhatsApp (vacío: el pedido le llega al número de la barbería)
-var BARB=[{n:"Junior",tel:""},{n:"Daniel",tel:""},{n:"Sebastián",tel:""}];
-// Dibujo de cada barbero: pelo y barba distintos
-var PELO=['<path d="M20 27c-1-12 6-17 13-17s13 5 11 17c-2-6-5-8-12-8s-10 2-12 8z"/>','<path d="M19 26c0-7 2-10 4-12 6-6 18-5 21 3 1 3 1 6 0 9-1-4-2-6-4-7-6 2-13 2-17 0-2 1-3 4-4 7z"/>','<path d="M17 24c0-3 3-4 4-6 4-9 18-9 22 0 1 2 4 3 4 6z"/>'],
-    BARBA=['<path d="M21 31c1 10 6 14 11 14s10-4 11-14c-2 4-5 5-11 5s-9-1-11-5z"/>','<path d="M27 36c3-2 7-2 10 0-3 2-7 2-10 0z"/>','<path d="M27 38h10c0 5-2 8-5 8s-5-3-5-8z"/>'];
-function icono(i){return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F2C230"/><path d="M10 55c3-9 12-11 22-11s19 2 22 11a32 32 0 0 1-44 0z" fill="#121212"/><path d="M27 38h10v8c-2 3-8 3-10 0z" fill="#C99A73"/><ellipse cx="32" cy="29" rx="11.5" ry="14" fill="#E3B58F"/><g fill="#2A1C14">'+PELO[i%3]+BARBA[i%3]+'<circle cx="27.5" cy="29" r="1.4"/><circle cx="36.5" cy="29" r="1.4"/></g></svg>'}
+// Barberos: n = nombre, foto = archivo, tel = su WhatsApp (vacío: el pedido le llega al número de la barbería)
+var BARB=[{n:"Junior",foto:"junior.jpg",tel:""},{n:"Daniel",foto:"daniel.jpg",tel:""},{n:"Sebastián",foto:"sebastian.jpg",tel:""}];
+function icono(b){return '<img src="'+b.foto+'" alt="" width="400" height="400">'}
 // Para cambiar: servicios, minutos entre turnos y horario (0 = domingo)
 var TEL="573008612063", SERV=["Corte","Corte y barba","Barba","Diseño o degradado"], CADA=30,
     HOR={0:["9:30","13:30"],1:["9:30","20:00"],2:["9:30","20:00"],3:["9:30","20:00"],4:["9:30","20:00"],5:["9:30","20:00"],6:["9:30","20:00"]};
@@ -130,8 +127,8 @@ function boton(caja,txt,k,v,fn){var b=document.createElement("button");b.type="b
 function turnos(d){var r=HOR[d.getUTCDay()],n=ahora(),hoy=d.toISOString().slice(0,10)===n.toISOString().slice(0,10),a=[];
   for(var m=min(r[0]);m+CADA<=min(r[1]);m+=CADA)if(!hoy||m>n.getUTCHours()*60+n.getUTCMinutes()+30)a.push(m);return a}
 function pintar(){var c=$("horas");c.innerHTML="";sel.h=null;turnos(sel.d).forEach(function(m){boton(c,hora(m),"h",m)})}
-BARB.forEach(function(b,i){boton($("barb"),b.n,"b",b);var o=$("barb").children[i];o.insertAdjacentHTML("afterbegin",icono(i));
-  var c=document.createElement("button");c.type="button";c.className="bb";c.innerHTML=icono(i);c.appendChild(document.createTextNode(b.n));
+BARB.forEach(function(b,i){boton($("barb"),b.n,"b",b);var o=$("barb").children[i];o.insertAdjacentHTML("afterbegin",icono(b));
+  var c=document.createElement("button");c.type="button";c.className="bb";c.innerHTML=icono(b);c.appendChild(document.createTextNode(b.n));
   var t=document.createElement("span");t.textContent="Agendar";c.appendChild(t);c.onclick=function(){o.click();$("agenda").scrollIntoView()};$("team").appendChild(c)});
 SERV.forEach(function(x){boton($("serv"),x,"s",x)});
 var n=ahora(),puestos=0;
